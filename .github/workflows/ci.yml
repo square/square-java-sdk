@@ -8,11 +8,11 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up Java
         id: setup-jre
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: "11"
           architecture: x64
@@ -25,11 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up Java
         id: setup-jre
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: "11"
           architecture: x64
@@ -46,11 +46,11 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Set up Java
         id: setup-jre
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: "11"
           architecture: x64
