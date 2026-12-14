@@ -20,7 +20,7 @@ public class SquareClientBuilder {
 
     private String token = System.getenv("SQUARE_TOKEN");
 
-    private String version = "2026-11-18";
+    private String version = "2026-12-16";
 
     private Environment environment = Environment.PRODUCTION;
 

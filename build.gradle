@@ -47,7 +47,7 @@ java {
 
 group = 'com.squareup'
 
-version = '48.1.0.20261118'
+version = '49.0.0.20261216'
 
 jar {
     dependsOn(":generatePomFileForMavenPublication")
@@ -78,7 +78,7 @@ publishing {
         maven(MavenPublication) {
             groupId = 'com.squareup'
             artifactId = 'square'
-            version = '48.1.0.20261118'
+            version = '49.0.0.20261216'
             from components.java
             pom {
                 name = 'square'

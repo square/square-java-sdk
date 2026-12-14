@@ -23,7 +23,7 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = DeviceComponentDetailsApplicationDetails.Builder.class)
 public final class DeviceComponentDetailsApplicationDetails {
-    private final Optional<String> applicationType;
+    private final Optional<ApplicationType> applicationType;
 
     private final Optional<String> version;
 
@@ -34,7 +34,7 @@ public final class DeviceComponentDetailsApplicationDetails {
     private final Map<String, Object> additionalProperties;
 
     private DeviceComponentDetailsApplicationDetails(
-            Optional<String> applicationType,
+            Optional<ApplicationType> applicationType,
             Optional<String> version,
             Optional<String> sessionLocation,
             Optional<String> deviceCodeId,
@@ -51,7 +51,7 @@ public final class DeviceComponentDetailsApplicationDetails {
      * See <a href="#type-applicationtype">ApplicationType</a> for possible values
      */
     @JsonProperty("application_type")
-    public Optional<String> getApplicationType() {
+    public Optional<ApplicationType> getApplicationType() {
         return applicationType;
     }
 
@@ -132,7 +132,7 @@ public final class DeviceComponentDetailsApplicationDetails {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
-        private Optional<String> applicationType = Optional.empty();
+        private Optional<ApplicationType> applicationType = Optional.empty();
 
         private Optional<String> version = Optional.empty();
 
@@ -158,12 +158,12 @@ public final class DeviceComponentDetailsApplicationDetails {
          * See <a href="#type-applicationtype">ApplicationType</a> for possible values</p>
          */
         @JsonSetter(value = "application_type", nulls = Nulls.SKIP)
-        public Builder applicationType(Optional<String> applicationType) {
+        public Builder applicationType(Optional<ApplicationType> applicationType) {
             this.applicationType = applicationType;
             return this;
         }
 
-        public Builder applicationType(String applicationType) {
+        public Builder applicationType(ApplicationType applicationType) {
             this.applicationType = Optional.ofNullable(applicationType);
             return this;
         }
