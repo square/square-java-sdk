@@ -36,32 +36,52 @@ public class AsyncDevicesClient {
     }
 
     /**
-     * List devices associated with the merchant. Currently, only Terminal API
-     * devices are supported.
+     * Lists POS devices associated with the merchant. With Square API version
+     * 2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,
+     * Square Handheld, Kiosk, and Solo Station devices, regardless of the running application.
+     * Peripheral devices are excluded. A location filter matches a host's active application
+     * session location, so hosts without a matching active application session are omitted from
+     * location-filtered results. Earlier API versions return only Square Terminal
+     * and Square Handheld devices running Terminal API.
      */
     public CompletableFuture<SyncPagingIterable<Device>> list() {
         return this.rawClient.list().thenApply(response -> response.body());
     }
 
     /**
-     * List devices associated with the merchant. Currently, only Terminal API
-     * devices are supported.
+     * Lists POS devices associated with the merchant. With Square API version
+     * 2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,
+     * Square Handheld, Kiosk, and Solo Station devices, regardless of the running application.
+     * Peripheral devices are excluded. A location filter matches a host's active application
+     * session location, so hosts without a matching active application session are omitted from
+     * location-filtered results. Earlier API versions return only Square Terminal
+     * and Square Handheld devices running Terminal API.
      */
     public CompletableFuture<SyncPagingIterable<Device>> list(RequestOptions requestOptions) {
         return this.rawClient.list(requestOptions).thenApply(response -> response.body());
     }
 
     /**
-     * List devices associated with the merchant. Currently, only Terminal API
-     * devices are supported.
+     * Lists POS devices associated with the merchant. With Square API version
+     * 2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,
+     * Square Handheld, Kiosk, and Solo Station devices, regardless of the running application.
+     * Peripheral devices are excluded. A location filter matches a host's active application
+     * session location, so hosts without a matching active application session are omitted from
+     * location-filtered results. Earlier API versions return only Square Terminal
+     * and Square Handheld devices running Terminal API.
      */
     public CompletableFuture<SyncPagingIterable<Device>> list(ListDevicesRequest request) {
         return this.rawClient.list(request).thenApply(response -> response.body());
     }
 
     /**
-     * List devices associated with the merchant. Currently, only Terminal API
-     * devices are supported.
+     * Lists POS devices associated with the merchant. With Square API version
+     * 2026-12-16 or later, results include Android, iOS, Square Register, Square Terminal,
+     * Square Handheld, Kiosk, and Solo Station devices, regardless of the running application.
+     * Peripheral devices are excluded. A location filter matches a host's active application
+     * session location, so hosts without a matching active application session are omitted from
+     * location-filtered results. Earlier API versions return only Square Terminal
+     * and Square Handheld devices running Terminal API.
      */
     public CompletableFuture<SyncPagingIterable<Device>> list(
             ListDevicesRequest request, RequestOptions requestOptions) {
