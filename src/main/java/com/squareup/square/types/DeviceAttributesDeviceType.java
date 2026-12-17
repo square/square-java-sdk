@@ -10,8 +10,20 @@ public final class DeviceAttributesDeviceType {
     public static final DeviceAttributesDeviceType TERMINAL =
             new DeviceAttributesDeviceType(Value.TERMINAL, "TERMINAL");
 
+    public static final DeviceAttributesDeviceType IOS = new DeviceAttributesDeviceType(Value.IOS, "IOS");
+
     public static final DeviceAttributesDeviceType HANDHELD =
             new DeviceAttributesDeviceType(Value.HANDHELD, "HANDHELD");
+
+    public static final DeviceAttributesDeviceType ANDROID = new DeviceAttributesDeviceType(Value.ANDROID, "ANDROID");
+
+    public static final DeviceAttributesDeviceType REGISTER =
+            new DeviceAttributesDeviceType(Value.REGISTER, "REGISTER");
+
+    public static final DeviceAttributesDeviceType KIOSK = new DeviceAttributesDeviceType(Value.KIOSK, "KIOSK");
+
+    public static final DeviceAttributesDeviceType SOLO_STATION =
+            new DeviceAttributesDeviceType(Value.SOLO_STATION, "SOLO_STATION");
 
     private final Value value;
 
@@ -48,8 +60,18 @@ public final class DeviceAttributesDeviceType {
         switch (value) {
             case TERMINAL:
                 return visitor.visitTerminal();
+            case IOS:
+                return visitor.visitIos();
             case HANDHELD:
                 return visitor.visitHandheld();
+            case ANDROID:
+                return visitor.visitAndroid();
+            case REGISTER:
+                return visitor.visitRegister();
+            case KIOSK:
+                return visitor.visitKiosk();
+            case SOLO_STATION:
+                return visitor.visitSoloStation();
             case UNKNOWN:
             default:
                 return visitor.visitUnknown(string);
@@ -61,8 +83,18 @@ public final class DeviceAttributesDeviceType {
         switch (value) {
             case "TERMINAL":
                 return TERMINAL;
+            case "IOS":
+                return IOS;
             case "HANDHELD":
                 return HANDHELD;
+            case "ANDROID":
+                return ANDROID;
+            case "REGISTER":
+                return REGISTER;
+            case "KIOSK":
+                return KIOSK;
+            case "SOLO_STATION":
+                return SOLO_STATION;
             default:
                 return new DeviceAttributesDeviceType(Value.UNKNOWN, value);
         }
@@ -71,7 +103,17 @@ public final class DeviceAttributesDeviceType {
     public enum Value {
         TERMINAL,
 
+        REGISTER,
+
+        IOS,
+
+        ANDROID,
+
         HANDHELD,
+
+        KIOSK,
+
+        SOLO_STATION,
 
         UNKNOWN
     }
@@ -79,7 +121,17 @@ public final class DeviceAttributesDeviceType {
     public interface Visitor<T> {
         T visitTerminal();
 
+        T visitRegister();
+
+        T visitIos();
+
+        T visitAndroid();
+
         T visitHandheld();
+
+        T visitKiosk();
+
+        T visitSoloStation();
 
         T visitUnknown(String unknownType);
     }
